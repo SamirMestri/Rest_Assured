@@ -1,5 +1,6 @@
 package StepDefinition;
 
+import Resourses.APIResources;
 import Resourses.TestDataBuild;
 import Resourses.Utility;
 import io.cucumber.java.en.Given;
@@ -37,10 +38,13 @@ public class StepDefination extends Utility {
         giv=given().spec(requestSpecification()).body(testdata.AddPlacePayload(Name,Language,Phone_number,Website));
     }
     @When("user calls {string} with {string} http request")
-    public void user_calls_with_http_request(String string, String string2) {
+    public void user_calls_with_http_request(String resources) {
         // Write code here that turns the phrase above into concrete actions
+        APIResources Apiresource=APIResources.valueOf(resources);
+        Apiresource.getResources();
+
         res =new ResponseSpecBuilder().expectStatusCode(200).build();
-        Response = giv.when().post("/maps/api/place/add/json")
+        Response = giv.when().post(Apiresource.getResources())
                 .then().spec(res).extract().response();
 
     }
