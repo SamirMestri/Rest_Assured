@@ -1,10 +1,10 @@
 package Resourses;
-//enum is a secial class & its collection of constant or methods
+//enum is a special class & its collection of constant or methods
 public enum APIResources {
 
     AddPlaceAPI ("/maps/api/place/add/json"),
     getPlaceAPI("/maps/api/place/get/json"),
-    deletePlaceAPI("/maps/api/place/add/json");
+    deletePlaceAPI("/maps/api/place/delete/json");
     private String resources;
     APIResources (String resources)
     {
