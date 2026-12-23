@@ -4,6 +4,8 @@ import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.filter.log.RequestLoggingFilter;
 import io.restassured.filter.log.ResponseLoggingFilter;
 import io.restassured.http.ContentType;
+import io.restassured.path.json.JsonPath;
+import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 
 import java.io.File;
@@ -46,4 +48,12 @@ public class Utility {
 
         return prop.getProperty(key);
     }
+
+    public String getJasonPath(Response Response, String key)
+    {
+        String status=Response.asString();
+        JsonPath js = new JsonPath(status);
+        return js.get(key).toString();
+    }
+
 }

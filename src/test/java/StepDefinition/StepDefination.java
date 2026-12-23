@@ -54,10 +54,19 @@ public class StepDefination extends Utility {
         assertEquals(Response.getStatusCode(),200);
     }
     @Then("{string} in response body is {string}")
-    public void in_response_body_is(String ActualValue, String ExpectedValue) {
+    public void in_response_body_is(String KeyValue, String ExpectedValue) {
         // Write code here that turns the phrase above into concrete actions
-        String status=Response.asString();
-        JsonPath js = new JsonPath(status);
-        assertEquals(js.get(ActualValue).toString(),ExpectedValue);
+        assertEquals(getJasonPath(Response,KeyValue),ExpectedValue);
+    }
+    @Then("verify that place_id created maps to {string} using {string}")
+    public void verify_that_place_id_created_maps_to_using(String ExpectedName, String resource) throws IOException {
+        // Write code here that turns the phrase above into concrete actions
+        String place_id=getJasonPath(Response,"place_id");
+        giv=given().spec(requestSpecification()).queryParam("place_id",place_id);
+        user_calls_with_http_request(resource,"GET");
+        String ActualName=getJasonPath(Response,"name");
+        System.out.println("Expected Name: " + ExpectedName);
+        System.out.println("Actual Name: " + ActualName);
+        assertEquals(ExpectedName,ActualName);
     }
 }
