@@ -9,6 +9,11 @@ Feature: Validating Place API's
     And verify that place_id created maps to "<Name>" using "getPlaceAPI"
 
     Examples:
-      | Name  | Language | Phone_number | Website       |  |
-      | Samir | Marathi  | 9370088496   | www.samir.com |  |
-     | Sayali | English  | 8356020253   | www.sayali.com |  |
+      | Name   | Language | Phone_number | Website        |  |
+      | Samir  | Marathi  | 9370088496   | www.samir.com  |  |
+      | Sayali | English  | 8356020253   | www.sayali.com |  |
+
+    Scenario: Verify Delete lace api is working
+      Given Delete Place Payload
+      When user calls "deletePlaceAPI" with "POST" http request
+      Then the API call got success with status code 200

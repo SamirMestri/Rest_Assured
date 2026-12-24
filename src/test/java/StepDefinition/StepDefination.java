@@ -31,6 +31,7 @@ public class StepDefination extends Utility {
     ResponseSpecification res;
     Response Response;
     TestDataBuild testdata= new TestDataBuild();
+    static String place_id;
 
     @Given("Add Place Payload with {string} {string} {string} {string}")
     public void add_place_payload_with(String Name, String Language, String Phone_number, String Website) throws IOException {
@@ -61,12 +62,17 @@ public class StepDefination extends Utility {
     @Then("verify that place_id created maps to {string} using {string}")
     public void verify_that_place_id_created_maps_to_using(String ExpectedName, String resource) throws IOException {
         // Write code here that turns the phrase above into concrete actions
-        String place_id=getJasonPath(Response,"place_id");
+        place_id=getJasonPath(Response,"place_id");
         giv=given().spec(requestSpecification()).queryParam("place_id",place_id);
         user_calls_with_http_request(resource,"GET");
         String ActualName=getJasonPath(Response,"name");
         System.out.println("Expected Name: " + ExpectedName);
         System.out.println("Actual Name: " + ActualName);
         assertEquals(ExpectedName,ActualName);
+    }
+
+    @Given("Delete Place Payload")
+    public void delete_place_payload() throws IOException {
+        giv=given().spec(requestSpecification()).body(testdata.DeletePlacePayload(place_id));
     }
 }

@@ -30,4 +30,9 @@ public class TestDataBuild {
         a.setTypes(mylist);
         return a;
     }
+
+    public String DeletePlacePayload(String place_id)
+    {
+        return "{\r\n    \"place_id\": \""+place_id+"\"\r\n}";
+    }
 }
