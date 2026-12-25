@@ -31,7 +31,7 @@ public class StepDefination extends Utility {
     ResponseSpecification res;
     Response Response;
     TestDataBuild testdata= new TestDataBuild();
-    static String place_id;
+   static String place_id;
 
     @Given("Add Place Payload with {string} {string} {string} {string}")
     public void add_place_payload_with(String Name, String Language, String Phone_number, String Website) throws IOException {
@@ -40,6 +40,8 @@ public class StepDefination extends Utility {
     }
     @When("user calls {string} with {string} http request")
     public void user_calls_with_http_request(String resources,String method) {
+
+
         // Write code here that turns the phrase above into concrete actions
         APIResources Apiresource=APIResources.valueOf(resources);
         Apiresource.getResources();
@@ -52,7 +54,7 @@ public class StepDefination extends Utility {
     @Then("the API call got success with status code {int}")
     public void the_api_call_got_success_with_status_code(Integer int1) {
         // Write code here that turns the phrase above into concrete actions
-        assertEquals(Response.getStatusCode(),200);
+        assertEquals(200, Response.getStatusCode());
     }
     @Then("{string} in response body is {string}")
     public void in_response_body_is(String KeyValue, String ExpectedValue) {
@@ -73,6 +75,8 @@ public class StepDefination extends Utility {
 
     @Given("Delete Place Payload")
     public void delete_place_payload() throws IOException {
+
+        System.out.println("Place ID used for deletion: " + place_id);
         giv=given().spec(requestSpecification()).body(testdata.DeletePlacePayload(place_id));
     }
 }
