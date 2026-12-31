@@ -1,5 +1,5 @@
 Feature: Validating Place API's
-@Addplace
+@Addplace @Regression
   Scenario Outline: Verify if Place is being successfully added using AddPlaceAPI
     Given Add Place Payload with "<Name>" "<Language>" "<Phone_number>" "<Website>"
     When user calls "AddPlaceAPI" with "POST" http request
@@ -12,7 +12,7 @@ Feature: Validating Place API's
       | Name   | Language | Phone_number | Website        |  |
       | Samir  | Marathi  | 9370088496   | www.samir.com  |  |
       | Sayali | English  | 8356020253   | www.sayali.com |  |
-@DeletePlace
+@DeletePlace @Regression
     Scenario: Verify Delete place api is working
       Given Delete Place Payload
       When user calls "deletePlaceAPI" with "POST" http request
